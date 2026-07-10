@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             xmlns:abstractions="clr-namespace:AvSchool.Domain.Abstractions;assembly=AvSchool.Domain"
+             x:Class="AvSchool.App.Views.Reports.FeeCollectionReportPage"
+             x:DataType="vm:FeeCollectionReportViewModel"
+             Title="Fee Collection Report">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <VerticalStackLayout Grid.Row="0" Padding="12,8" Spacing="6">
+            <HorizontalStackLayout Spacing="6">
+                <Button Text="Today" FontSize="11" Padding="12,6" Command="{Binding SetQuickRangeCommand}" CommandParameter="today" />
+                <Button Text="Last 7 days" FontSize="11" Padding="12,6" Command="{Binding SetQuickRangeCommand}" CommandParameter="week" />
+                <Button Text="This month" FontSize="11" Padding="12,6" Command="{Binding SetQuickRangeCommand}" CommandParameter="month" />
+                <Button Text="This year" FontSize="11" Padding="12,6" Command="{Binding SetQuickRangeCommand}" CommandParameter="year" />
+            </HorizontalStackLayout>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="From" FontSize="11" Opacity="0.6" />
+                    <DatePicker Date="{Binding FromDateValue}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="To" FontSize="11" Opacity="0.6" />
+                    <DatePicker Date="{Binding ToDateValue}" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" Padding="16,4,16,8" ColumnDefinitions="*,*,Auto" IsVisible="{Binding Report, Converter={StaticResource NotNullToBoolConverter}}">
+            <VerticalStackLayout Grid.Column="0">
+                <Label Text="{Binding Report.PaymentCount}" FontAttributes="Bold" FontSize="18" />
+                <Label Text="Payments" FontSize="11" Opacity="0.6" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1">
+                <Label Text="{Binding Report.TotalCollected, StringFormat='₹{0:N0}'}" FontAttributes="Bold" FontSize="18" />
+                <Label Text="Total collected" FontSize="11" Opacity="0.6" />
+            </VerticalStackLayout>
+            <Button Grid.Column="2" Text="Share" Command="{Binding ShareCommand}" FontSize="12" Padding="12,6" VerticalOptions="Center" />
+        </Grid>
+
+        <RefreshView Grid.Row="2" Command="{Binding RunCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Report.Rows}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="abstractions:FeeCollectionReportRow">
+                        <Grid ColumnDefinitions="*,Auto" Padding="16,10">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding StudentName}" FontAttributes="Bold" FontSize="14" />
+                                <Label FontSize="11" Opacity="0.65">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding ReceiptNumber}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding ClassSectionLabel}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding FeeCategoryLabel}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label FontSize="11" Opacity="0.6">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Date, StringFormat='{0:d}'}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding PaymentMode}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Amount, StringFormat='₹{0:N0}'}" FontAttributes="Bold" FontSize="14" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

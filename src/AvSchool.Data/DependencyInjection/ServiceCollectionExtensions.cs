@@ -33,6 +33,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IFeeCollectionService, FeeCollectionService>();
         services.AddSingleton<IRoomService, RoomService>();
         services.AddSingleton<IHostelAllotmentService, HostelAllotmentService>();
+        services.AddSingleton<IReportService, ReportService>();
 
         return services;
     }

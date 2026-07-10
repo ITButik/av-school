@@ -30,6 +30,7 @@
             <conv:ZeroToBoolConverter x:Key="ZeroToBoolConverter" />
             <conv:RoomOptionLabelConverter x:Key="RoomOptionLabelConverter" />
             <conv:NotNullToBoolConverter x:Key="NotNullToBoolConverter" />
+            <conv:StringListConverter x:Key="StringListConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             xmlns:abstractions="clr-namespace:AvSchool.Domain.Abstractions;assembly=AvSchool.Domain"
+             x:Class="AvSchool.App.Views.Reports.PendingFeesReportPage"
+             x:DataType="vm:PendingFeesReportViewModel"
+             Title="Pending Fees Report">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <VerticalStackLayout Grid.Row="0" Padding="12,8" Spacing="6">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Picker Grid.Column="0" Title="Academic year" ItemsSource="{Binding Years}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedYear}" />
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="As of" FontSize="11" Opacity="0.6" />
+                    <DatePicker Date="{Binding AsOfDateValue}" />
+                </VerticalStackLayout>
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Picker Grid.Column="0" Title="Class" ItemsSource="{Binding Classes}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedClass}" />
+                <Picker Grid.Column="1" Title="Section" ItemsSource="{Binding Sections}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedSection}" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" Padding="16,4,16,8" ColumnDefinitions="*,*,Auto" IsVisible="{Binding Report, Converter={StaticResource NotNullToBoolConverter}}">
+            <VerticalStackLayout Grid.Column="0">
+                <Label Text="{Binding Report.DefaulterCount}" FontAttributes="Bold" FontSize="18" />
+                <Label Text="Defaulters" FontSize="11" Opacity="0.6" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1">
+                <Label Text="{Binding Report.GrandTotalPending, StringFormat='₹{0:N0}'}" FontAttributes="Bold" FontSize="18" />
+                <Label Text="Total pending" FontSize="11" Opacity="0.6" />
+            </VerticalStackLayout>
+            <Button Grid.Column="2" Text="Share" Command="{Binding ShareCommand}" FontSize="12" Padding="12,6" VerticalOptions="Center" />
+        </Grid>
+
+        <RefreshView Grid.Row="2" Command="{Binding RunCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Report.Rows}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="abstractions:PendingFeesReportRow">
+                        <Grid ColumnDefinitions="*,Auto" Padding="16,10">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding StudentName}" FontAttributes="Bold" FontSize="14" />
+                                <Label FontSize="11" Opacity="0.65">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding AdmissionNumber}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding ClassSectionLabel}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label FontSize="11" Opacity="0.6">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Hostel: " />
+                                            <Span Text="{Binding HostelDue, StringFormat='₹{0:N0}'}" />
+                                            <Span Text="   Other: " />
+                                            <Span Text="{Binding OtherDue, StringFormat='₹{0:N0}'}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding TotalDue, StringFormat='₹{0:N0}'}" FontAttributes="Bold" FontSize="14" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

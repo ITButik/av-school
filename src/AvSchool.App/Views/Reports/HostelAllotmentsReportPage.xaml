@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             xmlns:abstractions="clr-namespace:AvSchool.Domain.Abstractions;assembly=AvSchool.Domain"
+             x:Class="AvSchool.App.Views.Reports.HostelAllotmentsReportPage"
+             x:DataType="vm:HostelAllotmentsReportViewModel"
+             Title="Hostel Allotments Report">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <ScrollView Grid.Row="0" Orientation="Horizontal" Margin="12,8">
+            <HorizontalStackLayout Spacing="6">
+                <Button Text="All floors" FontSize="11" Padding="12,6" Command="{Binding SetFloorFilterCommand}" CommandParameter="{x:Null}" />
+                <HorizontalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding Floors}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:Int32">
+                            <Button Text="{Binding ., StringFormat='Floor {0}'}" FontSize="11" Padding="12,6"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SetFloorFilterCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" Padding="16,4,16,8" ColumnDefinitions="*,Auto" IsVisible="{Binding Report, Converter={StaticResource NotNullToBoolConverter}}">
+            <VerticalStackLayout Grid.Column="0">
+                <Label Text="{Binding Report.TotalCount}" FontAttributes="Bold" FontSize="18" />
+                <Label Text="Active allotments" FontSize="11" Opacity="0.6" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="Share" Command="{Binding ShareCommand}" FontSize="12" Padding="12,6" VerticalOptions="Center" />
+        </Grid>
+
+        <RefreshView Grid.Row="2" Command="{Binding RunCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Report.Rows}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="abstractions:HostelAllotmentsReportRow">
+                        <Grid ColumnDefinitions="*,Auto" Padding="16,10">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding StudentName}" FontAttributes="Bold" FontSize="14" />
+                                <Label FontSize="11" Opacity="0.65">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding AdmissionNumber}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding ClassSectionLabel}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Text="{Binding AllotmentDate, StringFormat='Since {0:d}'}" FontSize="11" Opacity="0.6" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" FontSize="13" FontAttributes="Bold" VerticalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding RoomNumber}" />
+                                        <Span Text="{Binding BedNumber, StringFormat='-{0}'}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

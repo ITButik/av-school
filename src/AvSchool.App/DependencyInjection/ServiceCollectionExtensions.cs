@@ -4,6 +4,7 @@ using AvSchool.App.Views.Fees;
 using AvSchool.App.Views.Hostel;
 using AvSchool.App.Views.More;
 using AvSchool.App.Views.Onboarding;
+using AvSchool.App.Views.Reports;
 using AvSchool.App.Views.Settings;
 using AvSchool.App.Views.Students;
 using Microsoft.Extensions.DependencyInjection;
@@ -71,6 +72,19 @@ public static class ServiceCollectionExtensions
         services.AddTransient<HostelAllotmentSearchPage>();
         services.AddTransient<HostelAllotmentViewModel>();
         services.AddTransient<HostelAllotmentPage>();
+
+        services.AddTransient<ReportsHomeViewModel>();
+        services.AddTransient<ReportsHomePage>();
+        services.AddTransient<StudentListReportViewModel>();
+        services.AddTransient<StudentListReportPage>();
+        services.AddTransient<FeeCollectionReportViewModel>();
+        services.AddTransient<FeeCollectionReportPage>();
+        services.AddTransient<PendingFeesReportViewModel>();
+        services.AddTransient<PendingFeesReportPage>();
+        services.AddTransient<RoomOccupancyReportViewModel>();
+        services.AddTransient<RoomOccupancyReportPage>();
+        services.AddTransient<HostelAllotmentsReportViewModel>();
+        services.AddTransient<HostelAllotmentsReportPage>();
 
         return services;
     }

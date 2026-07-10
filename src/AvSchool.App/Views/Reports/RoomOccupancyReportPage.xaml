@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             xmlns:abstractions="clr-namespace:AvSchool.Domain.Abstractions;assembly=AvSchool.Domain"
+             x:Class="AvSchool.App.Views.Reports.RoomOccupancyReportPage"
+             x:DataType="vm:RoomOccupancyReportViewModel"
+             Title="Room Occupancy Report">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <ScrollView Grid.Row="0" Orientation="Horizontal" Margin="12,8">
+            <HorizontalStackLayout Spacing="6">
+                <Button Text="All floors" FontSize="11" Padding="12,6" Command="{Binding SetFloorFilterCommand}" CommandParameter="{x:Null}" />
+                <HorizontalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding Floors}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:Int32">
+                            <Button Text="{Binding ., StringFormat='Floor {0}'}" FontSize="11" Padding="12,6"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SetFloorFilterCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" Padding="16,4,16,8" ColumnDefinitions="*,*,Auto" IsVisible="{Binding Report, Converter={StaticResource NotNullToBoolConverter}}">
+            <VerticalStackLayout Grid.Column="0">
+                <Label Text="{Binding Report.TotalCapacity}" FontAttributes="Bold" FontSize="18" />
+                <Label Text="Total capacity" FontSize="11" Opacity="0.6" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1">
+                <Label Text="{Binding Report.TotalOccupied}" FontAttributes="Bold" FontSize="18" />
+                <Label Text="Total occupied" FontSize="11" Opacity="0.6" />
+            </VerticalStackLayout>
+            <Button Grid.Column="2" Text="Share" Command="{Binding ShareCommand}" FontSize="12" Padding="12,6" VerticalOptions="Center" />
+        </Grid>
+
+        <RefreshView Grid.Row="2" Command="{Binding RunCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Report.Rows}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="abstractions:RoomOccupancyReportRow">
+                        <Grid ColumnDefinitions="*,Auto" Padding="16,10">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label FontAttributes="Bold" FontSize="14">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding RoomNumber}" />
+                                            <Span Text=" · Floor " />
+                                            <Span Text="{Binding Floor}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label FontSize="11" Opacity="0.65">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Occupied}" />
+                                            <Span Text=" of " />
+                                            <Span Text="{Binding Capacity}" />
+                                            <Span Text=" beds occupied" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Text="{Binding OccupantNames, Converter={StaticResource StringListConverter}}" FontSize="11" Opacity="0.6" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Vacant, StringFormat='{0} vacant'}" FontSize="11" Opacity="0.6" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

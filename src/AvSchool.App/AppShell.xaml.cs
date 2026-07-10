@@ -4,6 +4,7 @@ using AvSchool.App.Views.Fees;
 using AvSchool.App.Views.Hostel;
 using AvSchool.App.Views.More;
 using AvSchool.App.Views.Onboarding;
+using AvSchool.App.Views.Reports;
 using AvSchool.App.Views.Settings;
 using AvSchool.App.Views.Students;
 using AvSchool.Domain.Abstractions;
@@ -70,6 +71,12 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.RoomEdit, typeof(RoomEditPage));
         Routing.RegisterRoute(Routes.HostelAllotmentSearch, typeof(HostelAllotmentSearchPage));
         Routing.RegisterRoute(Routes.HostelAllotment, typeof(HostelAllotmentPage));
+        Routing.RegisterRoute(Routes.ReportsHome, typeof(ReportsHomePage));
+        Routing.RegisterRoute(Routes.StudentListReport, typeof(StudentListReportPage));
+        Routing.RegisterRoute(Routes.FeeCollectionReport, typeof(FeeCollectionReportPage));
+        Routing.RegisterRoute(Routes.PendingFeesReport, typeof(PendingFeesReportPage));
+        Routing.RegisterRoute(Routes.RoomOccupancyReport, typeof(RoomOccupancyReportPage));
+        Routing.RegisterRoute(Routes.HostelAllotmentsReport, typeof(HostelAllotmentsReportPage));
 
         Navigating += OnShellNavigating;
     }

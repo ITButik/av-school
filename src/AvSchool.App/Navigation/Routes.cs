@@ -28,4 +28,10 @@ public static class Routes
     public const string RoomEdit = "roomedit";
     public const string HostelAllotmentSearch = "hostelallotmentsearch";
     public const string HostelAllotment = "hostelallotment";
+    public const string ReportsHome = "reportshome";
+    public const string StudentListReport = "studentlistreport";
+    public const string FeeCollectionReport = "feecollectionreport";
+    public const string PendingFeesReport = "pendingfeesreport";
+    public const string RoomOccupancyReport = "roomoccupancyreport";
+    public const string HostelAllotmentsReport = "hostelallotmentsreport";
 }
