@@ -1,0 +1,11 @@
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\bin\Debug\net8.0\AvSchool.Domain.deps.json
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\bin\Debug\net8.0\AvSchool.Domain.dll
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\bin\Debug\net8.0\AvSchool.Domain.pdb
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\obj\Debug\net8.0\AvSchool.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\obj\Debug\net8.0\AvSchool.Domain.AssemblyInfoInputs.cache
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\obj\Debug\net8.0\AvSchool.Domain.AssemblyInfo.cs
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\obj\Debug\net8.0\AvSchool.Domain.csproj.CoreCompileInputs.cache
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\obj\Debug\net8.0\AvSchool.Domain.dll
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\obj\Debug\net8.0\refint\AvSchool.Domain.dll
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\obj\Debug\net8.0\AvSchool.Domain.pdb
+C:\Users\sushant\source\repos\av-school\src\AvSchool.Domain\obj\Debug\net8.0\ref\AvSchool.Domain.dll

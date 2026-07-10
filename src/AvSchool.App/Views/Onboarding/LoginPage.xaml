@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             x:Class="AvSchool.App.Views.Onboarding.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Log in">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32,0" Spacing="18" VerticalOptions="Center">
+
+            <VerticalStackLayout Spacing="4" Margin="0,0,0,24">
+                <Label Text="AV School" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="School Management System" FontSize="14" Opacity="0.6" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <Label Text="Username" FontSize="13" Opacity="0.7" />
+            <Entry Text="{Binding Username}" Placeholder="e.g. accountant" ReturnType="Next" />
+
+            <Label Text="Password" FontSize="13" Opacity="0.7" />
+            <Entry Text="{Binding Password}" Placeholder="Password" IsPassword="True" ReturnType="Go"
+                   ReturnCommand="{Binding LoginCommand}" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="#B23B2E"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Margin="0,4" />
+
+            <Button Text="Log in" Command="{Binding LoginCommand}" Margin="0,12,0,0" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

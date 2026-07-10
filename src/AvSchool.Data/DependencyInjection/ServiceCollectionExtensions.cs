@@ -1,0 +1,29 @@
+using AvSchool.Data.Auth;
+using AvSchool.Data.BackupRestore;
+using AvSchool.Data.Services;
+using AvSchool.Domain.Abstractions;
+using AvSchool.Domain.Services;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace AvSchool.Data.DependencyInjection;
+
+public static class ServiceCollectionExtensions
+{
+    public static IServiceCollection AddAvSchoolData(this IServiceCollection services, string dbPath)
+    {
+        services.AddSingleton(new AvSchoolDataPaths { DatabasePath = dbPath });
+        services.AddDbContextFactory<AppDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
+
+        services.AddSingleton<IClock, SystemClock>();
+        services.AddSingleton<ICurrentUserService, CurrentUserService>();
+        services.AddSingleton<IPermissionService, PermissionService>();
+        services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
+        services.AddSingleton<IAuditLogService, AuditLogService>();
+        services.AddSingleton<IAuthService, AuthService>();
+        services.AddSingleton<IUserManagementService, UserManagementService>();
+        services.AddSingleton<IBackupRestoreService, SqliteBackupService>();
+
+        return services;
+    }
+}

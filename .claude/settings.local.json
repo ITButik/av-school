@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(artifact-design)",
+      "Skill(artifact-design:*)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet workload *)",
+      "Bash(dotnet new *)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet add *)",
+      "Bash(dotnet build *)",
+      "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe\" devices)",
+      "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/emulator/emulator.exe\" -list-avds)",
+      "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/emulator/emulator.exe\" -avd pixel_7_-_api_34 -no-snapshot -no-boot-anim)",
+      "Bash(disown)",
+      "Bash(echo \"emulator launching, pid $!\")",
+      "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe\" shell dumpsys window)",
+      "Bash(dotnet tool *)",
+      "Bash(dotnet ef *)",
+      "Bash(dotnet test *)",
+      "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe\" exec-out screencap -p)",
+      "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe\" devices -l)",
+      "Bash(export ANDROID_SERIAL=00162357Q003508)",
+      "Bash(ANDROID_SERIAL=00162357Q003508 dotnet build src/AvSchool.App/AvSchool.App.csproj -f net8.0-android -t:Run -c Debug -p:AdbTarget=\"-s 00162357Q003508\")",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell dumpsys window)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell am start -n com.avschool.app/crc6494eb900cad9c1077.MainActivity)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 logcat -d -t 300)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 logcat -d)",
+      "Bash(awk '/FATAL EXCEPTION: main/{found=1} found{print; c++} c==40{exit}')",
+      "Read(//c/Users/sushant/AppData/Local/Temp/claude/**)",
+      "Bash(ADB=\"/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe\" *)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 exec-out screencap -p)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 540 1156)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input text admin)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 540 1412)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input text admin123)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input keyevent 4)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 540 1610)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 logcat -d -t 200)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell pidof com.avschool.app)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 logcat -d --pid=3211)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 271 1963)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 338 2348)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input keyevent KEYCODE_HOME)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 338 2243)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 60 2243)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 540 1330)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\sushant\\AppData\\Local\\Temp\\claude"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             x:Class="AvSchool.App.Views.Dashboard.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
+             Title="{Binding Title}">
+
+    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="16" Padding="24">
+        <Label Text="{Binding WelcomeMessage}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+        <Label Text="Dashboard figures and quick actions are built in a later milestone." Opacity="0.6" HorizontalOptions="Center" />
+        <Button Text="Log out" Command="{Binding LogoutCommand}" Margin="0,16,0,0" />
+    </VerticalStackLayout>
+
+</ContentPage>
