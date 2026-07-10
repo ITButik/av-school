@@ -30,6 +30,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IFeeCategoryService, FeeCategoryService>();
         services.AddSingleton<IFeeStructureService, FeeStructureService>();
         services.AddSingleton<IStudentService, StudentService>();
+        services.AddSingleton<IFeeCollectionService, FeeCollectionService>();
 
         return services;
     }

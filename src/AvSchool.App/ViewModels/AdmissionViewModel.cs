@@ -40,8 +40,8 @@ public partial class AdmissionViewModel : ViewModelBase
     public bool IsHostelStep => Step == AdmissionStep.Hostel;
     public bool IsFeesStep => Step == AdmissionStep.Fees;
 
-    public static IEnumerable<Gender> AllGenders => Enum.GetValues<Gender>();
-    public static IEnumerable<StudentCategory> AllCategories => Enum.GetValues<StudentCategory>();
+    public IEnumerable<Gender> AllGenders => Enum.GetValues<Gender>();
+    public IEnumerable<StudentCategory> AllCategories => Enum.GetValues<StudentCategory>();
 
     // Personal
     [ObservableProperty] private string _firstName = string.Empty;

@@ -65,6 +65,12 @@ public partial class StudentDetailViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private async Task CollectFeeAsync()
+    {
+        await Shell.Current.GoToAsync(Routes.FeeCollection, new Dictionary<string, object> { ["studentId"] = StudentId });
+    }
+
+    [RelayCommand]
     private async Task ToggleActiveAsync()
     {
         if (Student is null) return;

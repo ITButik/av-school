@@ -48,7 +48,7 @@ public partial class AppShell : Shell
         var tabBar = new TabBar();
         tabBar.Items.Add(BuildTab("Home", Routes.Dashboard, () => services.GetRequiredService<DashboardPage>()));
         tabBar.Items.Add(BuildTab("Students", Routes.Students, () => services.GetRequiredService<StudentListPage>()));
-        tabBar.Items.Add(BuildTab("Fees", Routes.Fees, () => new PlaceholderPage()));
+        tabBar.Items.Add(BuildTab("Fees", Routes.Fees, () => services.GetRequiredService<FeesHomePage>()));
         tabBar.Items.Add(BuildTab("Hostel", Routes.Hostel, () => new PlaceholderPage()));
         tabBar.Items.Add(BuildTab("More", Routes.More, () => services.GetRequiredService<MorePage>()));
         Items.Add(tabBar);
@@ -61,6 +61,10 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.Admission, typeof(AdmissionPage));
         Routing.RegisterRoute(Routes.AdmissionSummary, typeof(AdmissionSummaryPage));
         Routing.RegisterRoute(Routes.ClassPromotion, typeof(ClassPromotionPage));
+        Routing.RegisterRoute(Routes.FeeCollectionSearch, typeof(FeeCollectionSearchPage));
+        Routing.RegisterRoute(Routes.FeeCollection, typeof(FeeCollectionPage));
+        Routing.RegisterRoute(Routes.Receipt, typeof(ReceiptPage));
+        Routing.RegisterRoute(Routes.RecentReceipts, typeof(RecentReceiptsPage));
 
         Navigating += OnShellNavigating;
     }

@@ -20,4 +20,8 @@ public static class Routes
     public const string Admission = "admission";
     public const string AdmissionSummary = "admissionsummary";
     public const string ClassPromotion = "classpromotion";
+    public const string FeeCollectionSearch = "feecollectionsearch";
+    public const string FeeCollection = "feecollection";
+    public const string Receipt = "receipt";
+    public const string RecentReceipts = "recentreceipts";
 }

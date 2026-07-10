@@ -27,6 +27,7 @@
             <conv:ActiveChipColorConverter x:Key="ActiveChipColorConverter" />
             <conv:ActiveStatusLabelConverter x:Key="ActiveStatusLabelConverter" />
             <conv:ActiveToggleButtonLabelConverter x:Key="ActiveToggleButtonLabelConverter" />
+            <conv:ZeroToBoolConverter x:Key="ZeroToBoolConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

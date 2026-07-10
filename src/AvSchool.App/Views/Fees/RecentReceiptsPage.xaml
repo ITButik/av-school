@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             xmlns:entities="clr-namespace:AvSchool.Domain.Entities;assembly=AvSchool.Domain"
+             x:Class="AvSchool.App.Views.Fees.RecentReceiptsPage"
+             x:DataType="vm:RecentReceiptsViewModel"
+             Title="Recent Transactions">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <VerticalStackLayout Grid.Row="0" Padding="12,8" Spacing="6">
+            <SearchBar Placeholder="Search student name or admission no." Text="{Binding SearchText}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Picker Grid.Column="0" Title="Fee type" ItemsSource="{Binding Categories}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedCategory}" />
+                <Picker Grid.Column="1" Title="Class" ItemsSource="{Binding Classes}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedClass}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <VerticalStackLayout Grid.Column="0">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="From" FontSize="11" Opacity="0.6" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding UseFromDate}" Scale="0.8" />
+                    </Grid>
+                    <DatePicker Date="{Binding FromDateValue}" IsEnabled="{Binding UseFromDate}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="To" FontSize="11" Opacity="0.6" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding UseToDate}" Scale="0.8" />
+                    </Grid>
+                    <DatePicker Date="{Binding ToDateValue}" IsEnabled="{Binding UseToDate}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Button Text="Clear filters" Command="{Binding ClearFiltersCommand}" FontSize="11" Padding="10,6" HorizontalOptions="Start" />
+        </VerticalStackLayout>
+
+        <RefreshView Grid.Row="1" Command="{Binding SearchCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Receipts}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="entities:Receipt">
+                        <Grid ColumnDefinitions="*,Auto" Padding="16,10">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.OpenReceiptCommand}"
+                                                       CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Student.FullName}" FontAttributes="Bold" FontSize="14" />
+                                <Label Text="{Binding ReceiptNumber}" FontSize="11" Opacity="0.65" />
+                                <Label Text="{Binding PaymentDate, StringFormat='{0:d}'}" FontSize="11" Opacity="0.65" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding TotalAmount, StringFormat='₹{0:N0}'}" FontAttributes="Bold" FontSize="14" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

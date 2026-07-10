@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             x:Class="AvSchool.App.Views.Fees.FeesHomePage"
+             x:DataType="vm:FeesHomeViewModel"
+             Title="Fees">
+
+    <RefreshView Command="{Binding InitializeCommand}" IsRefreshing="{Binding IsBusy}">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="10">
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                    <Frame Grid.Row="0" Grid.Column="0" Padding="12" BorderColor="#C9C2B4" CornerRadius="8" BackgroundColor="#F2DCC0">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding CollectedToday, StringFormat='₹{0:N0}'}" FontAttributes="Bold" FontSize="18" TextColor="#7A431A" />
+                            <Label Text="Collected today" FontSize="11" Opacity="0.7" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Row="0" Grid.Column="1" Padding="12" BorderColor="#C9C2B4" CornerRadius="8">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding CollectedThisMonth, StringFormat='₹{0:N0}'}" FontAttributes="Bold" FontSize="18" />
+                            <Label Text="This month" FontSize="11" Opacity="0.7" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Row="1" Grid.Column="0" Padding="12" BorderColor="#C9C2B4" CornerRadius="8">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding TotalOutstanding, StringFormat='₹{0:N0}'}" FontAttributes="Bold" FontSize="18" />
+                            <Label Text="Total outstanding" FontSize="11" Opacity="0.7" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Row="1" Grid.Column="1" Padding="12" BorderColor="#C9C2B4" CornerRadius="8">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding DefaulterCount}" FontAttributes="Bold" FontSize="18" />
+                            <Label Text="Students in default" FontSize="11" Opacity="0.7" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <Button Text="Collect fee" Command="{Binding CollectFeeCommand}" Margin="0,16,0,0" />
+                <Button Text="Recent transactions" Command="{Binding ViewRecentTransactionsCommand}" />
+                <Button Text="Fee structure" Command="{Binding OpenFeeStructureCommand}" />
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+
+</ContentPage>

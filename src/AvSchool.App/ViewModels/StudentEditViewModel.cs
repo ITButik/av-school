@@ -13,8 +13,8 @@ public partial class StudentEditViewModel : ViewModelBase
     private readonly IStudentService _studentService;
     private readonly IClassSectionService _classSectionService;
 
-    public static IEnumerable<Gender> AllGenders => Enum.GetValues<Gender>();
-    public static IEnumerable<StudentCategory> AllCategories => Enum.GetValues<StudentCategory>();
+    public IEnumerable<Gender> AllGenders => Enum.GetValues<Gender>();
+    public IEnumerable<StudentCategory> AllCategories => Enum.GetValues<StudentCategory>();
 
     [ObservableProperty] private int _studentId;
     private int _yearId;

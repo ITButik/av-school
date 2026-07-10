@@ -49,6 +49,17 @@ public static class ServiceCollectionExtensions
         services.AddTransient<ClassPromotionViewModel>();
         services.AddTransient<ClassPromotionPage>();
 
+        services.AddTransient<FeesHomeViewModel>();
+        services.AddTransient<FeesHomePage>();
+        services.AddTransient<FeeCollectionSearchViewModel>();
+        services.AddTransient<FeeCollectionSearchPage>();
+        services.AddTransient<FeeCollectionViewModel>();
+        services.AddTransient<FeeCollectionPage>();
+        services.AddTransient<ReceiptViewModel>();
+        services.AddTransient<ReceiptPage>();
+        services.AddTransient<RecentReceiptsViewModel>();
+        services.AddTransient<RecentReceiptsPage>();
+
         return services;
     }
 }
