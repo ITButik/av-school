@@ -1,6 +1,7 @@
 using AvSchool.App.ViewModels;
 using AvSchool.App.Views.Dashboard;
 using AvSchool.App.Views.Fees;
+using AvSchool.App.Views.Hostel;
 using AvSchool.App.Views.More;
 using AvSchool.App.Views.Onboarding;
 using AvSchool.App.Views.Settings;
@@ -59,6 +60,17 @@ public static class ServiceCollectionExtensions
         services.AddTransient<ReceiptPage>();
         services.AddTransient<RecentReceiptsViewModel>();
         services.AddTransient<RecentReceiptsPage>();
+
+        services.AddTransient<HostelHomeViewModel>();
+        services.AddTransient<HostelHomePage>();
+        services.AddTransient<RoomListViewModel>();
+        services.AddTransient<RoomListPage>();
+        services.AddTransient<RoomEditViewModel>();
+        services.AddTransient<RoomEditPage>();
+        services.AddTransient<HostelAllotmentSearchViewModel>();
+        services.AddTransient<HostelAllotmentSearchPage>();
+        services.AddTransient<HostelAllotmentViewModel>();
+        services.AddTransient<HostelAllotmentPage>();
 
         return services;
     }

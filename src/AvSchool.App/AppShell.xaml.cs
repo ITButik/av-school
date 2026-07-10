@@ -1,6 +1,7 @@
 using AvSchool.App.Views;
 using AvSchool.App.Views.Dashboard;
 using AvSchool.App.Views.Fees;
+using AvSchool.App.Views.Hostel;
 using AvSchool.App.Views.More;
 using AvSchool.App.Views.Onboarding;
 using AvSchool.App.Views.Settings;
@@ -49,7 +50,7 @@ public partial class AppShell : Shell
         tabBar.Items.Add(BuildTab("Home", Routes.Dashboard, () => services.GetRequiredService<DashboardPage>()));
         tabBar.Items.Add(BuildTab("Students", Routes.Students, () => services.GetRequiredService<StudentListPage>()));
         tabBar.Items.Add(BuildTab("Fees", Routes.Fees, () => services.GetRequiredService<FeesHomePage>()));
-        tabBar.Items.Add(BuildTab("Hostel", Routes.Hostel, () => new PlaceholderPage()));
+        tabBar.Items.Add(BuildTab("Hostel", Routes.Hostel, () => services.GetRequiredService<HostelHomePage>()));
         tabBar.Items.Add(BuildTab("More", Routes.More, () => services.GetRequiredService<MorePage>()));
         Items.Add(tabBar);
 
@@ -65,6 +66,10 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.FeeCollection, typeof(FeeCollectionPage));
         Routing.RegisterRoute(Routes.Receipt, typeof(ReceiptPage));
         Routing.RegisterRoute(Routes.RecentReceipts, typeof(RecentReceiptsPage));
+        Routing.RegisterRoute(Routes.RoomList, typeof(RoomListPage));
+        Routing.RegisterRoute(Routes.RoomEdit, typeof(RoomEditPage));
+        Routing.RegisterRoute(Routes.HostelAllotmentSearch, typeof(HostelAllotmentSearchPage));
+        Routing.RegisterRoute(Routes.HostelAllotment, typeof(HostelAllotmentPage));
 
         Navigating += OnShellNavigating;
     }

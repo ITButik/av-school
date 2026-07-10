@@ -24,4 +24,8 @@ public static class Routes
     public const string FeeCollection = "feecollection";
     public const string Receipt = "receipt";
     public const string RecentReceipts = "recentreceipts";
+    public const string RoomList = "roomlist";
+    public const string RoomEdit = "roomedit";
+    public const string HostelAllotmentSearch = "hostelallotmentsearch";
+    public const string HostelAllotment = "hostelallotment";
 }

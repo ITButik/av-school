@@ -72,7 +72,9 @@
       "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 logcat -c)",
       "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe\" -s emulator-5554 emu kill)",
       "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' devices -l)",
-      "Bash(awk '/FATAL EXCEPTION: main/{found=1} found{print; c++} c==80{exit}')"
+      "Bash(awk '/FATAL EXCEPTION: main/{found=1} found{print; c++} c==80{exit}')",
+      "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe\" kill-server)",
+      "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe\" start-server)"
     ],
     "additionalDirectories": [
       "C:\\Users\\sushant\\AppData\\Local\\Temp\\claude"

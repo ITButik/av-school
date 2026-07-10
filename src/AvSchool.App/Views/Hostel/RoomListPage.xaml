@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             xmlns:abstractions="clr-namespace:AvSchool.Domain.Abstractions;assembly=AvSchool.Domain"
+             x:Class="AvSchool.App.Views.Hostel.RoomListPage"
+             x:DataType="vm:RoomListViewModel"
+             Title="Rooms">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <ScrollView Grid.Row="0" Orientation="Horizontal" Margin="12,8">
+            <HorizontalStackLayout Spacing="6">
+                <Button Text="All floors" FontSize="11" Padding="12,6" Command="{Binding SetFloorFilterCommand}" CommandParameter="{x:Null}" />
+                <HorizontalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding Floors}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:Int32">
+                            <Button Text="{Binding ., StringFormat='Floor {0}'}" FontSize="11" Padding="12,6"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SetFloorFilterCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <RefreshView Grid.Row="1" Command="{Binding InitializeCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Rooms}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="abstractions:RoomWithOccupancy">
+                        <Grid ColumnDefinitions="*,Auto" Padding="16,10">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.OpenRoomCommand}"
+                                                       CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label FontAttributes="Bold" FontSize="14">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Room.RoomNumber}" />
+                                            <Span Text=" · Floor " />
+                                            <Span Text="{Binding Room.Floor}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding Room.Type}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label FontSize="12" Opacity="0.65">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding OccupiedBeds}" />
+                                            <Span Text=" of " />
+                                            <Span Text="{Binding Room.BedCapacity}" />
+                                            <Span Text=" beds occupied" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" VerticalOptions="Center" FontSize="10" FontAttributes="Bold"
+                                   Text="{Binding Room.IsActive, Converter={StaticResource ActiveStatusLabelConverter}}"
+                                   TextColor="{Binding Room.IsActive, Converter={StaticResource ActiveChipColorConverter}}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Button Grid.Row="1" Text="+ Add room" Command="{Binding AddRoomCommand}"
+                HorizontalOptions="End" VerticalOptions="End" Margin="0,0,16,16" CornerRadius="24" Padding="18,12" />
+
+    </Grid>
+
+</ContentPage>

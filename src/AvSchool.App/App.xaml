@@ -28,6 +28,8 @@
             <conv:ActiveStatusLabelConverter x:Key="ActiveStatusLabelConverter" />
             <conv:ActiveToggleButtonLabelConverter x:Key="ActiveToggleButtonLabelConverter" />
             <conv:ZeroToBoolConverter x:Key="ZeroToBoolConverter" />
+            <conv:RoomOptionLabelConverter x:Key="RoomOptionLabelConverter" />
+            <conv:NotNullToBoolConverter x:Key="NotNullToBoolConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
