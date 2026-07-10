@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             x:Class="AvSchool.App.Views.Fees.FeeCategoryRatesPage"
+             x:DataType="vm:FeeCategoryRatesViewModel"
+             Title="{Binding CategoryName}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+
+            <Label Text="{Binding CategoryName, StringFormat='{0} — rate per class'}" FontAttributes="Bold" FontSize="16" />
+
+            <Label Text="Payments have already been recorded for this category this year — rates can no longer be edited."
+                   IsVisible="{Binding IsLocked}" TextColor="#B23B2E" FontSize="12" Margin="0,4,0,8" />
+
+            <Label Text="Leave the amount blank for a class to fall back to the &quot;All classes&quot; rate."
+                   IsVisible="{Binding IsLocked, Converter={StaticResource InverseBoolConverter}}"
+                   FontSize="12" Opacity="0.6" Margin="0,4,0,8" />
+
+            <CollectionView ItemsSource="{Binding Rows}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ClassRateRow">
+                        <Grid ColumnDefinitions="*,80,60,Auto" ColumnSpacing="6" Padding="0,6">
+                            <Label Grid.Column="0" Text="{Binding ClassName}" VerticalOptions="Center" FontAttributes="{Binding ClassGradeId, Converter={StaticResource NullToBoldConverter}}" />
+                            <Entry Grid.Column="1" Text="{Binding AmountText}" Placeholder="Amount" Keyboard="Numeric"
+                                   IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.IsLocked, Converter={StaticResource InverseBoolConverter}}" />
+                            <Entry Grid.Column="2" Text="{Binding DueDayText}" Placeholder="Day" Keyboard="Numeric"
+                                   IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.IsLocked, Converter={StaticResource InverseBoolConverter}}" />
+                            <Button Grid.Column="3" Text="Delete" FontSize="9" Padding="6,4" VerticalOptions="Center"
+                                    IsVisible="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.IsLocked, Converter={StaticResource InverseBoolConverter}}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.DeleteRateCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="{Binding ErrorMessage}" TextColor="#B23B2E"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" />
+            <Label Text="{Binding SavedMessage}" TextColor="#2F7A4F"
+                   IsVisible="{Binding SavedMessage, Converter={StaticResource StringToBoolConverter}}" />
+
+            <Button Text="Save rates" Command="{Binding SaveCommand}" IsVisible="{Binding IsLocked, Converter={StaticResource InverseBoolConverter}}" Margin="0,12,0,0" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

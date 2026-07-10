@@ -27,6 +27,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ISchoolProfileService, SchoolProfileService>();
         services.AddSingleton<IAcademicYearService, AcademicYearService>();
         services.AddSingleton<IClassSectionService, ClassSectionService>();
+        services.AddSingleton<IFeeCategoryService, FeeCategoryService>();
+        services.AddSingleton<IFeeStructureService, FeeStructureService>();
+        services.AddSingleton<IStudentService, StudentService>();
 
         return services;
     }

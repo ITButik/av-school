@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             xmlns:abstractions="clr-namespace:AvSchool.Domain.Abstractions;assembly=AvSchool.Domain"
+             xmlns:enums="clr-namespace:AvSchool.Domain.Enums;assembly=AvSchool.Domain"
+             x:Class="AvSchool.App.Views.Students.StudentListPage"
+             x:DataType="vm:StudentListViewModel"
+             Title="Students">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <SearchBar Grid.Row="0" Placeholder="Search name or admission no." Text="{Binding SearchText}" Margin="12,8,12,0" />
+
+        <ScrollView Grid.Row="1" Orientation="Horizontal" Margin="12,4,12,8">
+            <HorizontalStackLayout Spacing="6">
+                <Button Text="{Binding TotalStudentCount, StringFormat='All ({0})'}" FontSize="11" Padding="12,6"
+                        Command="{Binding SetFilterCommand}" CommandParameter="{x:Static enums:StudentFilter.All}" />
+                <Button Text="Active" FontSize="11" Padding="12,6"
+                        Command="{Binding SetFilterCommand}" CommandParameter="{x:Static enums:StudentFilter.Active}" />
+                <Button Text="Inactive" FontSize="11" Padding="12,6"
+                        Command="{Binding SetFilterCommand}" CommandParameter="{x:Static enums:StudentFilter.Inactive}" />
+                <Button Text="Hostel residents" FontSize="11" Padding="12,6"
+                        Command="{Binding SetFilterCommand}" CommandParameter="{x:Static enums:StudentFilter.HostelResidents}" />
+                <Button Text="Day scholars" FontSize="11" Padding="12,6"
+                        Command="{Binding SetFilterCommand}" CommandParameter="{x:Static enums:StudentFilter.DayScholars}" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <RefreshView Grid.Row="2" Command="{Binding SearchCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Students}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="abstractions:StudentListItem">
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="16,10" ColumnSpacing="10">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.OpenStudentCommand}"
+                                                       CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <Frame Grid.Column="0" WidthRequest="38" HeightRequest="38" Padding="0" CornerRadius="19"
+                                   BackgroundColor="#EDEAE2" BorderColor="#C9C2B4" VerticalOptions="Center">
+                                <Label Text="{Binding FullName, Converter={StaticResource InitialsConverter}}"
+                                       HorizontalOptions="Center" VerticalOptions="Center" FontSize="13" FontAttributes="Bold" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding FullName}" FontAttributes="Bold" FontSize="14" />
+                                <Label FontSize="11" Opacity="0.65">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding AdmissionNumber}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding ClassSectionLabel}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" VerticalOptions="Center" FontSize="10" FontAttributes="Bold"
+                                   Text="{Binding IsHostelResident, Converter={StaticResource HostelChipLabelConverter}}"
+                                   TextColor="{Binding IsActive, Converter={StaticResource ActiveChipColorConverter}}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Button Grid.Row="2" Text="+ New admission" Command="{Binding NewAdmissionCommand}"
+                HorizontalOptions="End" VerticalOptions="End" Margin="0,0,16,16" CornerRadius="24" Padding="18,12" />
+
+    </Grid>
+
+</ContentPage>

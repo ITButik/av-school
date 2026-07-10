@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             x:Class="AvSchool.App.Views.Students.ClassPromotionPage"
+             x:DataType="vm:ClassPromotionViewModel"
+             Title="Promote Class">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <Label Text="From" FontAttributes="Bold" FontSize="15" />
+            <Label Text="Academic year" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding Years}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding FromYear}" />
+            <Label Text="Class" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding FromClasses}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding FromClass}" />
+
+            <Label Text="Students in this class" FontAttributes="Bold" FontSize="15" Margin="0,16,0,0" />
+            <CollectionView ItemsSource="{Binding Students}" HeightRequest="240">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SelectableStudentRow">
+                        <Grid ColumnDefinitions="Auto,*" Padding="0,6">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Item.FullName}" FontSize="13" />
+                                <Label Text="{Binding Item.AdmissionNumber}" FontSize="11" Opacity="0.6" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="To" FontAttributes="Bold" FontSize="15" Margin="0,16,0,0" />
+            <Label Text="Academic year" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding Years}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding ToYear}" />
+            <Label Text="Class" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding ToClasses}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding ToClass}" />
+            <Label Text="Section" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding ToSections}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding ToSection}" />
+
+            <Label Text="{Binding ErrorMessage}" TextColor="#B23B2E"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" Margin="0,8,0,0" />
+            <Label Text="{Binding ResultMessage}" TextColor="#2F7A4F"
+                   IsVisible="{Binding ResultMessage, Converter={StaticResource StringToBoolConverter}}" Margin="0,8,0,0" />
+
+            <Button Text="Promote selected students" Command="{Binding PromoteCommand}" Margin="0,16,0,0" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

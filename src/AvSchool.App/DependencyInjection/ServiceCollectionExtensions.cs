@@ -1,8 +1,10 @@
 using AvSchool.App.ViewModels;
 using AvSchool.App.Views.Dashboard;
+using AvSchool.App.Views.Fees;
 using AvSchool.App.Views.More;
 using AvSchool.App.Views.Onboarding;
 using AvSchool.App.Views.Settings;
+using AvSchool.App.Views.Students;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace AvSchool.App.DependencyInjection;
@@ -28,6 +30,24 @@ public static class ServiceCollectionExtensions
 
         services.AddTransient<SchoolSettingsViewModel>();
         services.AddTransient<SchoolSettingsPage>();
+
+        services.AddTransient<FeeStructureViewModel>();
+        services.AddTransient<FeeStructurePage>();
+        services.AddTransient<FeeCategoryRatesViewModel>();
+        services.AddTransient<FeeCategoryRatesPage>();
+
+        services.AddTransient<StudentListViewModel>();
+        services.AddTransient<StudentListPage>();
+        services.AddTransient<StudentDetailViewModel>();
+        services.AddTransient<StudentDetailPage>();
+        services.AddTransient<StudentEditViewModel>();
+        services.AddTransient<StudentEditPage>();
+        services.AddTransient<AdmissionViewModel>();
+        services.AddTransient<AdmissionPage>();
+        services.AddTransient<AdmissionSummaryViewModel>();
+        services.AddTransient<AdmissionSummaryPage>();
+        services.AddTransient<ClassPromotionViewModel>();
+        services.AddTransient<ClassPromotionPage>();
 
         return services;
     }

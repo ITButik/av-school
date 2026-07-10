@@ -7,10 +7,22 @@
              x:DataType="vm:SchoolSettingsViewModel"
              Title="School Settings">
 
+    <ContentPage.Resources>
+        <Style x:Key="SectionHeaderStyle" TargetType="Label">
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextColor" Value="#C96A18" />
+            <Setter Property="CharacterSpacing" Value="0.6" />
+        </Style>
+    </ContentPage.Resources>
+
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="10">
 
-            <Label Text="School profile" FontAttributes="Bold" FontSize="16" />
+            <!-- ================= School Profile ================= -->
+            <Label Text="SCHOOL PROFILE" Style="{StaticResource SectionHeaderStyle}" />
+            <BoxView HeightRequest="2" Color="#C96A18" HorizontalOptions="Start" WidthRequest="36" Margin="0,0,0,8" />
+
             <Label Text="School name *" FontSize="12" Opacity="0.7" />
             <Entry Text="{Binding SchoolName}" />
             <Label Text="Board affiliation" FontSize="12" Opacity="0.7" />
@@ -40,7 +52,7 @@
             <Label Text="PIN code" FontSize="12" Opacity="0.7" />
             <Entry Text="{Binding PinCode}" Keyboard="Numeric" />
 
-            <Label Text="Notification preferences" FontAttributes="Bold" FontSize="16" Margin="0,16,0,0" />
+            <Label Text="Notification preferences" FontAttributes="Bold" FontSize="14" Margin="0,14,0,0" />
             <Grid ColumnDefinitions="*,Auto" Padding="0,6">
                 <Label Grid.Column="0" Text="Fee due reminder" VerticalOptions="Center" />
                 <Switch Grid.Column="1" IsToggled="{Binding FeeDueReminderEnabled}" />
@@ -57,7 +69,10 @@
 
             <Button Text="Save profile &amp; preferences" Command="{Binding SaveProfileCommand}" Margin="0,8,0,0" />
 
-            <Label Text="Academic years" FontAttributes="Bold" FontSize="16" Margin="0,20,0,0" />
+            <!-- ================= Academic Years ================= -->
+            <Label Text="ACADEMIC YEARS" Style="{StaticResource SectionHeaderStyle}" Margin="0,28,0,0" />
+            <BoxView HeightRequest="2" Color="#C96A18" HorizontalOptions="Start" WidthRequest="36" Margin="0,0,0,8" />
+
             <CollectionView ItemsSource="{Binding AcademicYears}" HeightRequest="150">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="entities:AcademicYear">
@@ -80,20 +95,44 @@
             </CollectionView>
             <Button Text="Start next academic year" Command="{Binding StartNextAcademicYearCommand}" />
 
-            <Label Text="{Binding CurrentAcademicYear.Name, StringFormat='Classes &amp; sections ({0})'}"
-                   FontAttributes="Bold" FontSize="16" Margin="0,20,0,0" />
-            <CollectionView ItemsSource="{Binding Classes}" HeightRequest="260">
+            <!-- ================= Classes & Sections ================= -->
+            <Label Text="CLASSES &amp; SECTIONS" Style="{StaticResource SectionHeaderStyle}" Margin="0,28,0,0" />
+            <BoxView HeightRequest="2" Color="#C96A18" HorizontalOptions="Start" WidthRequest="36" Margin="0,0,0,8" />
+
+            <Label Text="Viewing year" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding AcademicYears}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedClassesYear}" />
+
+            <Label Text="{Binding ErrorMessage}" TextColor="#B23B2E"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" Margin="0,6,0,0" />
+
+            <CollectionView ItemsSource="{Binding Classes}" HeightRequest="320" Margin="0,8,0,0">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="entities:ClassGrade">
-                        <Grid ColumnDefinitions="*,Auto" Padding="0,6">
-                            <VerticalStackLayout Grid.Column="0">
-                                <Label Text="{Binding Name}" FontAttributes="Bold" />
-                                <Label Text="{Binding Sections, Converter={StaticResource SectionListConverter}}" FontSize="12" Opacity="0.7" />
+                        <Frame Padding="10" Margin="0,4" BorderColor="#C9C2B4" CornerRadius="6">
+                            <VerticalStackLayout Spacing="4">
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <Label Grid.Column="0" Text="{Binding Name}" FontAttributes="Bold" VerticalOptions="Center" />
+                                    <Button Grid.Column="1" Text="+ Section" FontSize="10" Padding="8,4"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.AddSectionCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Grid.Column="2" Text="Delete" FontSize="10" Padding="8,4" Margin="6,0,0,0"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.DeleteClassCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                                <CollectionView ItemsSource="{Binding Sections}">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="entities:Section">
+                                            <Grid ColumnDefinitions="*,Auto" Padding="12,2">
+                                                <Label Grid.Column="0" Text="{Binding Name}" FontSize="12" VerticalOptions="Center" />
+                                                <Button Grid.Column="1" Text="Delete" FontSize="9" Padding="6,2"
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}, AncestorLevel=2}, Path=BindingContext.DeleteSectionCommand}"
+                                                        CommandParameter="{Binding .}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
                             </VerticalStackLayout>
-                            <Button Grid.Column="1" Text="+ Section" FontSize="11" Padding="10,4"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.AddSectionCommand}"
-                                    CommandParameter="{Binding .}" />
-                        </Grid>
+                        </Frame>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>

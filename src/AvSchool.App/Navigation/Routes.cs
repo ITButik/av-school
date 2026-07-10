@@ -13,4 +13,11 @@ public static class Routes
     public const string Hostel = "hostel";
     public const string More = "more";
     public const string SchoolSettings = "schoolsettings";
+    public const string FeeStructure = "feestructure";
+    public const string FeeCategoryRates = "feecategoryrates";
+    public const string StudentDetail = "studentdetail";
+    public const string StudentEdit = "studentedit";
+    public const string Admission = "admission";
+    public const string AdmissionSummary = "admissionsummary";
+    public const string ClassPromotion = "classpromotion";
 }

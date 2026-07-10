@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             x:Class="AvSchool.App.Views.Students.AdmissionSummaryPage"
+             x:DataType="vm:AdmissionSummaryViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Admission Complete">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="4" Margin="0,16,0,16">
+                <Frame WidthRequest="48" HeightRequest="48" Padding="0" CornerRadius="24" BackgroundColor="#DCEEE2" BorderColor="#2F7A4F" HorizontalOptions="Center" />
+                <Label Text="Student admitted successfully" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,8,0,0" />
+                <Label Text="{Binding Student.AdmissionNumber}" FontSize="12" Opacity="0.65" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <Label Text="Student" FontAttributes="Bold" FontSize="14" />
+            <Label Text="{Binding Student.FullName, StringFormat='Name: {0}'}" FontSize="13" />
+            <Label Text="{Binding ClassSectionLabel, StringFormat='Class: {0}'}" FontSize="13" />
+            <Label Text="{Binding Student.AdmissionDate, StringFormat='Admission date: {0:d}'}" FontSize="13" />
+
+            <Label Text="Parent" FontAttributes="Bold" FontSize="14" Margin="0,12,0,0"
+                   IsVisible="{Binding Student.FatherName, Converter={StaticResource StringToBoolConverter}}" />
+            <Label Text="{Binding Student.FatherName, StringFormat='Father: {0}'}" FontSize="13"
+                   IsVisible="{Binding Student.FatherName, Converter={StaticResource StringToBoolConverter}}" />
+
+            <Label Text="Fees set" FontAttributes="Bold" FontSize="14" Margin="0,12,0,0" />
+            <Label Text="{Binding FeeSummary}" FontSize="13" />
+
+            <Button Text="Share with parent" Command="{Binding ShareCommand}" Margin="0,20,0,0" />
+            <Button Text="Done" Command="{Binding DoneCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

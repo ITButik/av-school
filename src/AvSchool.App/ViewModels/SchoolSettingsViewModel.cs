@@ -32,6 +32,11 @@ public partial class SchoolSettingsViewModel : ViewModelBase
     public ObservableCollection<ClassGrade> Classes { get; } = [];
 
     [ObservableProperty] private AcademicYear? _currentAcademicYear;
+
+    /// <summary>The year whose classes/sections are being viewed/edited — independent of which year is
+    /// "current", so staff can review or amend a past or upcoming year's structure too.</summary>
+    [ObservableProperty] private AcademicYear? _selectedClassesYear;
+
     [ObservableProperty] private string _newClassName = string.Empty;
 
     public SchoolSettingsViewModel(
@@ -75,7 +80,9 @@ public partial class SchoolSettingsViewModel : ViewModelBase
                 AcademicYears.Add(year);
 
             CurrentAcademicYear = AcademicYears.FirstOrDefault(y => y.IsCurrent);
-            await LoadClassesAsync();
+            SelectedClassesYear = CurrentAcademicYear ?? AcademicYears.FirstOrDefault();
+            await LoadClassesAsync(); // ensures classes are loaded before IsBusy clears, even though the
+                                       // property-changed hook above also triggers a (harmless, idempotent) reload
         }
         finally
         {
@@ -83,12 +90,14 @@ public partial class SchoolSettingsViewModel : ViewModelBase
         }
     }
 
+    partial void OnSelectedClassesYearChanged(AcademicYear? value) => _ = LoadClassesAsync();
+
     private async Task LoadClassesAsync()
     {
         Classes.Clear();
-        if (CurrentAcademicYear is null) return;
+        if (SelectedClassesYear is null) return;
 
-        foreach (var classGrade in await _classSectionService.GetClassesAsync(CurrentAcademicYear.Id))
+        foreach (var classGrade in await _classSectionService.GetClassesAsync(SelectedClassesYear.Id))
             Classes.Add(classGrade);
     }
 
@@ -168,19 +177,41 @@ public partial class SchoolSettingsViewModel : ViewModelBase
             AcademicYears.Add(year);
 
         CurrentAcademicYear = AcademicYears.FirstOrDefault(y => y.IsCurrent);
+        SelectedClassesYear = AcademicYears.FirstOrDefault(y => y.Id == SelectedClassesYear?.Id) ?? CurrentAcademicYear;
         await LoadClassesAsync();
     }
 
     [RelayCommand]
     private async Task AddClassAsync()
     {
-        if (IsBusy || CurrentAcademicYear is null || string.IsNullOrWhiteSpace(NewClassName)) return;
+        if (IsBusy || SelectedClassesYear is null || string.IsNullOrWhiteSpace(NewClassName)) return;
         IsBusy = true;
         try
         {
-            await _classSectionService.AddClassAsync(CurrentAcademicYear.Id, NewClassName.Trim());
+            await _classSectionService.AddClassAsync(SelectedClassesYear.Id, NewClassName.Trim());
             NewClassName = string.Empty;
             await LoadClassesAsync();
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task DeleteClassAsync(ClassGrade classGrade)
+    {
+        if (IsBusy) return;
+        IsBusy = true;
+        ErrorMessage = null;
+        try
+        {
+            await _classSectionService.DeleteClassAsync(classGrade.Id);
+            await LoadClassesAsync();
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
         }
         finally
         {
@@ -198,6 +229,27 @@ public partial class SchoolSettingsViewModel : ViewModelBase
             var nextLetter = (char)('A' + classGrade.Sections.Count);
             await _classSectionService.AddSectionAsync(classGrade.Id, nextLetter.ToString());
             await LoadClassesAsync();
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task DeleteSectionAsync(Section section)
+    {
+        if (IsBusy) return;
+        IsBusy = true;
+        ErrorMessage = null;
+        try
+        {
+            await _classSectionService.DeleteSectionAsync(section.Id);
+            await LoadClassesAsync();
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
         }
         finally
         {

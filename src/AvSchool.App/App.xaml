@@ -17,6 +17,16 @@
             <conv:InverseBoolConverter x:Key="InverseBoolConverter" />
             <conv:CurrentYearBadgeConverter x:Key="CurrentYearBadgeConverter" />
             <conv:SectionListConverter x:Key="SectionListConverter" />
+            <conv:HostelSpecificLabelConverter x:Key="HostelSpecificLabelConverter" />
+            <conv:LockedLabelConverter x:Key="LockedLabelConverter" />
+            <conv:LockedColorConverter x:Key="LockedColorConverter" />
+            <conv:NullToBoldConverter x:Key="NullToBoldConverter" />
+            <conv:BoolToBoldConverter x:Key="BoolToBoldConverter" />
+            <conv:InitialsConverter x:Key="InitialsConverter" />
+            <conv:HostelChipLabelConverter x:Key="HostelChipLabelConverter" />
+            <conv:ActiveChipColorConverter x:Key="ActiveChipColorConverter" />
+            <conv:ActiveStatusLabelConverter x:Key="ActiveStatusLabelConverter" />
+            <conv:ActiveToggleButtonLabelConverter x:Key="ActiveToggleButtonLabelConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

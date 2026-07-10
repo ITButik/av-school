@@ -64,7 +64,14 @@
       "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 540 2255)",
       "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell input tap 200 2260)",
       "Bash(git add *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 shell pm list packages)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 install -r c:/Users/sushant/source/repos/av-school/src/AvSchool.App/bin/Debug/net8.0-android/com.avschool.app-Signed.apk)",
+      "Bash(awk '/FATAL EXCEPTION: main/{found=1} found{print; c++} c==60{exit}')",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' -s 00162357Q003508 logcat -c)",
+      "Bash(\"/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe\" -s emulator-5554 emu kill)",
+      "Bash('/c/Program Files \\(x86\\)/Android/android-sdk/platform-tools/adb.exe' devices -l)"
     ],
     "additionalDirectories": [
       "C:\\Users\\sushant\\AppData\\Local\\Temp\\claude"

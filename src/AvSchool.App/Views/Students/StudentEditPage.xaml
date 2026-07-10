@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             x:Class="AvSchool.App.Views.Students.StudentEditPage"
+             x:DataType="vm:StudentEditViewModel"
+             Title="Edit Student">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <Label Text="Personal" FontAttributes="Bold" FontSize="15" />
+            <Label Text="First name *" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding FirstName}" />
+            <Label Text="Last name *" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding LastName}" />
+            <Label Text="Date of birth" FontSize="12" Opacity="0.7" />
+            <DatePicker Date="{Binding DateOfBirth}" />
+            <Label Text="Gender" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding AllGenders}" SelectedItem="{Binding Gender}" />
+            <Label Text="Blood group" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding BloodGroup}" />
+            <Label Text="Category" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding AllCategories}" SelectedItem="{Binding Category}" />
+            <Label Text="Phone" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding Phone}" Keyboard="Telephone" />
+            <Label Text="Email" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding Email}" Keyboard="Email" />
+            <Label Text="Previous school attended" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding PreviousSchoolAttended}" />
+
+            <Label Text="Parent / guardian" FontAttributes="Bold" FontSize="15" Margin="0,16,0,0" />
+            <Label Text="Father's name" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding FatherName}" />
+            <Label Text="Father's phone" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding FatherPhone}" Keyboard="Telephone" />
+            <Label Text="Mother's name" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding MotherName}" />
+            <Label Text="Mother's phone" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding MotherPhone}" Keyboard="Telephone" />
+            <Label Text="Emergency contact" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding EmergencyContactPhone}" Keyboard="Telephone" />
+            <Label Text="Address" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding AddressLine}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="City" FontSize="12" Opacity="0.7" />
+                    <Entry Text="{Binding City}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="State" FontSize="12" Opacity="0.7" />
+                    <Entry Text="{Binding State}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Academic" FontAttributes="Bold" FontSize="15" Margin="0,16,0,0" />
+            <Label Text="Class *" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding Classes}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedClass}" />
+            <Label Text="Section" FontSize="12" Opacity="0.7" />
+            <Picker ItemsSource="{Binding Sections}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedSection}" />
+            <Label Text="Roll number" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding RollNumber}" />
+
+            <Label Text="Hostel" FontAttributes="Bold" FontSize="15" Margin="0,16,0,0" />
+            <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                <Label Grid.Column="0" Text="Hostel resident" VerticalOptions="Center" />
+                <Switch Grid.Column="1" IsToggled="{Binding IsHostelResident}" />
+            </Grid>
+
+            <Label Text="{Binding ErrorMessage}" TextColor="#B23B2E"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" Margin="0,8,0,0" />
+
+            <Button Text="Save changes" Command="{Binding SaveCommand}" Margin="0,16,0,0" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

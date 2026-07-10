@@ -595,7 +595,9 @@ namespace AvSchool.Data.Migrations
 
                     b.HasIndex("SectionId");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("StudentId", "AcademicYearId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_academic_record_student_year");
 
                     b.ToTable("StudentAcademicRecords");
                 });
@@ -907,7 +909,7 @@ namespace AvSchool.Data.Migrations
                     b.HasOne("AvSchool.Domain.Entities.ClassGrade", "ClassGrade")
                         .WithMany()
                         .HasForeignKey("ClassGradeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("AvSchool.Domain.Entities.StudentAcademicRecord", "PromotedFromRecord")
@@ -916,7 +918,8 @@ namespace AvSchool.Data.Migrations
 
                     b.HasOne("AvSchool.Domain.Entities.Section", "Section")
                         .WithMany()
-                        .HasForeignKey("SectionId");
+                        .HasForeignKey("SectionId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("AvSchool.Domain.Entities.Student", "Student")
                         .WithMany("AcademicRecords")

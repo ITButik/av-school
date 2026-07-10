@@ -1,8 +1,10 @@
 using AvSchool.App.Views;
 using AvSchool.App.Views.Dashboard;
+using AvSchool.App.Views.Fees;
 using AvSchool.App.Views.More;
 using AvSchool.App.Views.Onboarding;
 using AvSchool.App.Views.Settings;
+using AvSchool.App.Views.Students;
 using AvSchool.Domain.Abstractions;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -45,13 +47,20 @@ public partial class AppShell : Shell
 
         var tabBar = new TabBar();
         tabBar.Items.Add(BuildTab("Home", Routes.Dashboard, () => services.GetRequiredService<DashboardPage>()));
-        tabBar.Items.Add(BuildTab("Students", Routes.Students, () => new PlaceholderPage()));
+        tabBar.Items.Add(BuildTab("Students", Routes.Students, () => services.GetRequiredService<StudentListPage>()));
         tabBar.Items.Add(BuildTab("Fees", Routes.Fees, () => new PlaceholderPage()));
         tabBar.Items.Add(BuildTab("Hostel", Routes.Hostel, () => new PlaceholderPage()));
         tabBar.Items.Add(BuildTab("More", Routes.More, () => services.GetRequiredService<MorePage>()));
         Items.Add(tabBar);
 
         Routing.RegisterRoute(Routes.SchoolSettings, typeof(SchoolSettingsPage));
+        Routing.RegisterRoute(Routes.FeeStructure, typeof(FeeStructurePage));
+        Routing.RegisterRoute(Routes.FeeCategoryRates, typeof(FeeCategoryRatesPage));
+        Routing.RegisterRoute(Routes.StudentDetail, typeof(StudentDetailPage));
+        Routing.RegisterRoute(Routes.StudentEdit, typeof(StudentEditPage));
+        Routing.RegisterRoute(Routes.Admission, typeof(AdmissionPage));
+        Routing.RegisterRoute(Routes.AdmissionSummary, typeof(AdmissionSummaryPage));
+        Routing.RegisterRoute(Routes.ClassPromotion, typeof(ClassPromotionPage));
 
         Navigating += OnShellNavigating;
     }

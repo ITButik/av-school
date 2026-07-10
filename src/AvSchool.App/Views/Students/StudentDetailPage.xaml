@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             x:Class="AvSchool.App.Views.Students.StudentDetailPage"
+             x:DataType="vm:StudentDetailViewModel"
+             Title="Student Profile">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="2" Margin="0,8,0,12">
+                <Frame WidthRequest="64" HeightRequest="64" Padding="0" CornerRadius="32" BackgroundColor="#EDEAE2" BorderColor="#C9C2B4">
+                    <Label Text="{Binding Student.FullName, Converter={StaticResource InitialsConverter}}"
+                           FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Frame>
+                <Label Text="{Binding Student.FullName}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,8,0,0" />
+                <Label Text="{Binding Student.AdmissionNumber}" FontSize="12" Opacity="0.65" HorizontalOptions="Center" />
+                <Label Text="{Binding ClassSectionLabel}" FontSize="12" Opacity="0.65" HorizontalOptions="Center" />
+                <Label FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,6,0,0"
+                       Text="{Binding Student.IsActive, Converter={StaticResource ActiveStatusLabelConverter}}"
+                       TextColor="{Binding Student.IsActive, Converter={StaticResource ActiveChipColorConverter}}" />
+            </VerticalStackLayout>
+
+            <Label Text="Personal" FontAttributes="Bold" FontSize="14" Margin="0,12,0,0" />
+            <Grid ColumnDefinitions="120,*" RowSpacing="4">
+                <Label Grid.Row="0" Grid.Column="0" Text="Date of birth" Opacity="0.6" FontSize="12" />
+                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Student.DateOfBirth}" FontSize="12" />
+            </Grid>
+            <Label Text="{Binding Student.Phone, StringFormat='Phone: {0}'}" FontSize="12" IsVisible="{Binding Student.Phone, Converter={StaticResource StringToBoolConverter}}" />
+            <Label Text="{Binding Student.Email, StringFormat='Email: {0}'}" FontSize="12" IsVisible="{Binding Student.Email, Converter={StaticResource StringToBoolConverter}}" />
+
+            <Label Text="Parent / guardian" FontAttributes="Bold" FontSize="14" Margin="0,12,0,0" />
+            <Label Text="{Binding Student.FatherName, StringFormat='Father: {0}'}" FontSize="12" IsVisible="{Binding Student.FatherName, Converter={StaticResource StringToBoolConverter}}" />
+            <Label Text="{Binding Student.FatherPhone, StringFormat='Father phone: {0}'}" FontSize="12" IsVisible="{Binding Student.FatherPhone, Converter={StaticResource StringToBoolConverter}}" />
+            <Label Text="{Binding Student.MotherName, StringFormat='Mother: {0}'}" FontSize="12" IsVisible="{Binding Student.MotherName, Converter={StaticResource StringToBoolConverter}}" />
+
+            <Label Text="Hostel" FontAttributes="Bold" FontSize="14" Margin="0,12,0,0" IsVisible="{Binding Student.IsHostelResident}" />
+            <Label Text="{Binding HostelAllotmentLabel}" FontSize="12" IsVisible="{Binding Student.IsHostelResident}" />
+
+            <Label Text="Notes" FontAttributes="Bold" FontSize="14" Margin="0,12,0,0" IsVisible="{Binding Student.Notes, Converter={StaticResource StringToBoolConverter}}" />
+            <Label Text="{Binding Student.Notes}" FontSize="12" IsVisible="{Binding Student.Notes, Converter={StaticResource StringToBoolConverter}}" />
+
+            <Label Text="Actions" FontAttributes="Bold" FontSize="14" Margin="0,16,0,0" />
+            <Button Text="Edit details" Command="{Binding EditCommand}" />
+            <Button Text="{Binding Student.IsActive, Converter={StaticResource ActiveToggleButtonLabelConverter}}" Command="{Binding ToggleActiveCommand}" />
+            <Button Text="Issue Transfer Certificate" Command="{Binding IssueTcCommand}" IsVisible="{Binding Student.IsActive}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

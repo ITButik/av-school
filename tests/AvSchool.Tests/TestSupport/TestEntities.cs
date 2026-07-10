@@ -33,6 +33,21 @@ public static class TestEntities
         LastName = "Student"
     };
 
+    public static ClassGrade ClassGrade(AcademicYear year, string name = "Class VI", int sortOrder = 0) => new()
+    {
+        AcademicYear = year,
+        Name = name,
+        SortOrder = sortOrder
+    };
+
+    public static FeeCategory FeeCategory(string name = "Tuition Fee", FeeRecurrence recurrence = FeeRecurrence.Monthly, bool isHostelSpecific = false) => new()
+    {
+        Name = name,
+        Recurrence = recurrence,
+        IsHostelSpecific = isHostelSpecific,
+        IsActive = true
+    };
+
     public static HostelBlock HostelBlock() => new() { Name = "Main Hostel Block", Type = HostelBlockType.Mixed };
 
     public static Room Room(HostelBlock block, string roomNumber = "101", int bedCapacity = 2) => new()

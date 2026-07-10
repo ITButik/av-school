@@ -8,7 +8,8 @@ public partial class MoreViewModel : ViewModelBase
     public ObservableCollection<MoreMenuItem> MenuItems { get; } =
     [
         new("School Settings", "Profile, academic year, classes & sections", true, Routes.SchoolSettings),
-        new("Fee Structure", "Set up fee categories and rates", false, null),
+        new("Fee Structure", "Set up fee categories and rates", true, Routes.FeeStructure),
+        new("Promote Class", "Move students to a new class for a new academic year", true, Routes.ClassPromotion),
         new("Reports", "Student, fee, and hostel reports", false, null),
         new("Backup & Restore", "Export or restore your data", false, null),
         new("Users & Roles", "Manage staff accounts", false, null),
