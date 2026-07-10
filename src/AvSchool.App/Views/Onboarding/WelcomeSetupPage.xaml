@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             x:Class="AvSchool.App.Views.Onboarding.WelcomeSetupPage"
+             x:DataType="vm:SetupViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Set up AV School">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,32" Spacing="16">
+
+            <VerticalStackLayout Spacing="4" Margin="0,0,0,16">
+                <Label Text="AV School" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="No school is set up on this device yet." FontSize="13" Opacity="0.6" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Step 1: chooser -->
+            <VerticalStackLayout IsVisible="{Binding IsChooserStep}" Spacing="14">
+                <Frame Padding="16" BorderColor="#C9C2B4" CornerRadius="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Set up fresh" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="Enter your school's details from scratch." Opacity="0.7" FontSize="13" />
+                        <Button Text="Start fresh setup" Command="{Binding ChooseFreshCommand}" Margin="0,8,0,0" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Padding="16" BorderColor="#C9C2B4" CornerRadius="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Import existing data" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="Restore from a backup file exported by AV School on another device." Opacity="0.7" FontSize="13" />
+                        <Button Text="Choose backup file" Command="{Binding ChooseImportCommand}" Margin="0,8,0,0" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Label Text="{Binding ErrorMessage}" TextColor="#B23B2E"
+                       IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" />
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            </VerticalStackLayout>
+
+            <!-- Step 2: fresh setup form -->
+            <VerticalStackLayout IsVisible="{Binding IsFreshFormStep}" Spacing="10">
+                <Label Text="School profile" FontAttributes="Bold" FontSize="15" Margin="0,8,0,0" />
+                <Label Text="School name *" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding SchoolName}" Placeholder="e.g. Vidya Bharati Public School" />
+
+                <Label Text="Board affiliation" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding BoardAffiliation}" Placeholder="e.g. CBSE" />
+
+                <Label Text="Registration number" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding RegistrationNumber}" />
+
+                <Label Text="Principal's name" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding PrincipalName}" />
+
+                <Label Text="Phone" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding Phone}" Keyboard="Telephone" />
+
+                <Label Text="Email" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding Email}" Keyboard="Email" />
+
+                <Label Text="Address" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding AddressLine}" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="City" FontSize="12" Opacity="0.7" />
+                        <Entry Text="{Binding City}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="State" FontSize="12" Opacity="0.7" />
+                        <Entry Text="{Binding State}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Label Text="PIN code" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding PinCode}" Keyboard="Numeric" />
+
+                <Label Text="Administrator account" FontAttributes="Bold" FontSize="15" Margin="0,16,0,0" />
+                <Label Text="This account will have full access, including user management and backup/restore." FontSize="12" Opacity="0.6" />
+
+                <Label Text="Full name *" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding AdminFullName}" />
+
+                <Label Text="Username *" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding AdminUsername}" />
+
+                <Label Text="Password *" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding AdminPassword}" IsPassword="True" />
+
+                <Label Text="Confirm password *" FontSize="12" Opacity="0.7" />
+                <Entry Text="{Binding AdminConfirmPassword}" IsPassword="True" />
+
+                <Label Text="{Binding ErrorMessage}" TextColor="#B23B2E"
+                       IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                       Margin="0,8,0,0" />
+
+                <Button Text="Complete setup" Command="{Binding CompleteFreshSetupCommand}" Margin="0,12,0,0" />
+                <Button Text="Back" Command="{Binding BackToChooserCommand}" />
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

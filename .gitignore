@@ -1,0 +1,21 @@
+## .NET / MAUI build artifacts
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+
+## Android/Java build outputs
+*.apk
+*.aab
+*.jks
+*.keystore
+
+## VS / Rider / VS Code
+.vs/
+.idea/
+*.DotSettings.user
+
+## OS files
+.DS_Store
+Thumbs.db

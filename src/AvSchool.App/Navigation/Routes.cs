@@ -5,10 +5,12 @@ namespace AvSchool.App;
 /// boundary.</summary>
 public static class Routes
 {
+    public const string Setup = "setup";
     public const string Login = "login";
     public const string Dashboard = "dashboard";
     public const string Students = "students";
     public const string Fees = "fees";
     public const string Hostel = "hostel";
     public const string More = "more";
+    public const string SchoolSettings = "schoolsettings";
 }

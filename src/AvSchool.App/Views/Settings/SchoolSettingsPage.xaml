@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AvSchool.App.ViewModels"
+             xmlns:entities="clr-namespace:AvSchool.Domain.Entities;assembly=AvSchool.Domain"
+             x:Class="AvSchool.App.Views.Settings.SchoolSettingsPage"
+             x:DataType="vm:SchoolSettingsViewModel"
+             Title="School Settings">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+
+            <Label Text="School profile" FontAttributes="Bold" FontSize="16" />
+            <Label Text="School name *" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding SchoolName}" />
+            <Label Text="Board affiliation" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding BoardAffiliation}" />
+            <Label Text="Registration number" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding RegistrationNumber}" />
+            <Label Text="Principal's name" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding PrincipalName}" />
+            <Label Text="Phone" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding Phone}" Keyboard="Telephone" />
+            <Label Text="Email" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding Email}" Keyboard="Email" />
+            <Label Text="Website" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding Website}" />
+            <Label Text="Address" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding AddressLine}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="City" FontSize="12" Opacity="0.7" />
+                    <Entry Text="{Binding City}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="State" FontSize="12" Opacity="0.7" />
+                    <Entry Text="{Binding State}" />
+                </VerticalStackLayout>
+            </Grid>
+            <Label Text="PIN code" FontSize="12" Opacity="0.7" />
+            <Entry Text="{Binding PinCode}" Keyboard="Numeric" />
+
+            <Label Text="Notification preferences" FontAttributes="Bold" FontSize="16" Margin="0,16,0,0" />
+            <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                <Label Grid.Column="0" Text="Fee due reminder" VerticalOptions="Center" />
+                <Switch Grid.Column="1" IsToggled="{Binding FeeDueReminderEnabled}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                <Label Grid.Column="0" Text="SMS alerts for receipts and admissions" VerticalOptions="Center" />
+                <Switch Grid.Column="1" IsToggled="{Binding SmsAlertsEnabled}" />
+            </Grid>
+
+            <Label Text="{Binding ErrorMessage}" TextColor="#B23B2E"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" />
+            <Label Text="{Binding SavedMessage}" TextColor="#2F7A4F"
+                   IsVisible="{Binding SavedMessage, Converter={StaticResource StringToBoolConverter}}" />
+
+            <Button Text="Save profile &amp; preferences" Command="{Binding SaveProfileCommand}" Margin="0,8,0,0" />
+
+            <Label Text="Academic years" FontAttributes="Bold" FontSize="16" Margin="0,20,0,0" />
+            <CollectionView ItemsSource="{Binding AcademicYears}" HeightRequest="150">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="entities:AcademicYear">
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                            <Label Grid.Column="0" VerticalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Name}" FontAttributes="Bold" />
+                                        <Span Text="{Binding IsCurrent, StringFormat=' {0}', Converter={StaticResource CurrentYearBadgeConverter}}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Button Grid.Column="1" Text="Set current" FontSize="11" Padding="10,4"
+                                    IsVisible="{Binding IsCurrent, Converter={StaticResource InverseBoolConverter}}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.SetCurrentYearCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Button Text="Start next academic year" Command="{Binding StartNextAcademicYearCommand}" />
+
+            <Label Text="{Binding CurrentAcademicYear.Name, StringFormat='Classes &amp; sections ({0})'}"
+                   FontAttributes="Bold" FontSize="16" Margin="0,20,0,0" />
+            <CollectionView ItemsSource="{Binding Classes}" HeightRequest="260">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="entities:ClassGrade">
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                <Label Text="{Binding Sections, Converter={StaticResource SectionListConverter}}" FontSize="12" Opacity="0.7" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="+ Section" FontSize="11" Padding="10,4"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.AddSectionCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry Grid.Column="0" Text="{Binding NewClassName}" Placeholder="New class name" />
+                <Button Grid.Column="1" Text="Add class" Command="{Binding AddClassCommand}" />
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Margin="0,12,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -12,6 +12,11 @@
             </ResourceDictionary.MergedDictionaries>
 
             <conv:StringToBoolConverter x:Key="StringToBoolConverter" />
+            <conv:EnabledToOpacityConverter x:Key="EnabledToOpacityConverter" />
+            <conv:EnabledToLabelConverter x:Key="EnabledToLabelConverter" />
+            <conv:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <conv:CurrentYearBadgeConverter x:Key="CurrentYearBadgeConverter" />
+            <conv:SectionListConverter x:Key="SectionListConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -1,6 +1,8 @@
 using AvSchool.App.Views;
 using AvSchool.App.Views.Dashboard;
+using AvSchool.App.Views.More;
 using AvSchool.App.Views.Onboarding;
+using AvSchool.App.Views.Settings;
 using AvSchool.Domain.Abstractions;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -10,24 +12,46 @@ public partial class AppShell : Shell
 {
     private readonly ICurrentUserService _currentUserService;
 
-    public AppShell(IServiceProvider services, ICurrentUserService currentUserService)
+    public AppShell(IServiceProvider services, ICurrentUserService currentUserService, ISetupService setupService)
     {
         InitializeComponent();
         _currentUserService = currentUserService;
 
-        Items.Add(new ShellContent
+        // One-time, fast local-DB check done synchronously at startup, before the first page renders,
+        // so the correct initial screen (Setup vs Login) is the FIRST item added to Shell.
+        var isFirstRun = setupService.IsFirstRunAsync().GetAwaiter().GetResult();
+
+        var setupContent = new ShellContent
+        {
+            Route = Routes.Setup,
+            ContentTemplate = new DataTemplate(() => services.GetRequiredService<WelcomeSetupPage>())
+        };
+        var loginContent = new ShellContent
         {
             Route = Routes.Login,
             ContentTemplate = new DataTemplate(() => services.GetRequiredService<LoginPage>())
-        });
+        };
+
+        if (isFirstRun)
+        {
+            Items.Add(setupContent);
+            Items.Add(loginContent);
+        }
+        else
+        {
+            Items.Add(loginContent);
+            Items.Add(setupContent);
+        }
 
         var tabBar = new TabBar();
         tabBar.Items.Add(BuildTab("Home", Routes.Dashboard, () => services.GetRequiredService<DashboardPage>()));
         tabBar.Items.Add(BuildTab("Students", Routes.Students, () => new PlaceholderPage()));
         tabBar.Items.Add(BuildTab("Fees", Routes.Fees, () => new PlaceholderPage()));
         tabBar.Items.Add(BuildTab("Hostel", Routes.Hostel, () => new PlaceholderPage()));
-        tabBar.Items.Add(BuildTab("More", Routes.More, () => new PlaceholderPage()));
+        tabBar.Items.Add(BuildTab("More", Routes.More, () => services.GetRequiredService<MorePage>()));
         Items.Add(tabBar);
+
+        Routing.RegisterRoute(Routes.SchoolSettings, typeof(SchoolSettingsPage));
 
         Navigating += OnShellNavigating;
     }
@@ -48,13 +72,14 @@ public partial class AppShell : Shell
         return tab;
     }
 
-    /// <summary>Defense-in-depth login gate (FR-49): even if a tab is tapped directly, any route other
-    /// than Login requires a logged-in user. Per-role route restrictions are layered on top of this as
-    /// feature modules are built.</summary>
+    /// <summary>Defense-in-depth login gate (FR-49): any route other than Setup/Login requires a
+    /// logged-in user. Per-role route restrictions are layered on top of this as feature modules are
+    /// built.</summary>
     private async void OnShellNavigating(object? sender, ShellNavigatingEventArgs e)
     {
         var target = e.Target.Location.OriginalString;
         if (target.Contains(Routes.Login, StringComparison.OrdinalIgnoreCase)) return;
+        if (target.Contains(Routes.Setup, StringComparison.OrdinalIgnoreCase)) return;
         if (_currentUserService.IsLoggedIn) return;
 
         e.Cancel();

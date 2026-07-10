@@ -23,6 +23,10 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton<IUserManagementService, UserManagementService>();
         services.AddSingleton<IBackupRestoreService, SqliteBackupService>();
+        services.AddSingleton<ISetupService, SetupService>();
+        services.AddSingleton<ISchoolProfileService, SchoolProfileService>();
+        services.AddSingleton<IAcademicYearService, AcademicYearService>();
+        services.AddSingleton<IClassSectionService, ClassSectionService>();
 
         return services;
     }
