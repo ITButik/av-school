@@ -1,4 +1,5 @@
 using AvSchool.App.ViewModels;
+using AvSchool.App.Views.Backup;
 using AvSchool.App.Views.Dashboard;
 using AvSchool.App.Views.Fees;
 using AvSchool.App.Views.Hostel;
@@ -85,6 +86,9 @@ public static class ServiceCollectionExtensions
         services.AddTransient<RoomOccupancyReportPage>();
         services.AddTransient<HostelAllotmentsReportViewModel>();
         services.AddTransient<HostelAllotmentsReportPage>();
+
+        services.AddTransient<BackupRestoreViewModel>();
+        services.AddTransient<BackupRestorePage>();
 
         return services;
     }

@@ -1,4 +1,5 @@
 using AvSchool.Domain.Abstractions;
+using AvSchool.Domain.Enums;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,15 +9,30 @@ public class SqliteBackupService : IBackupRestoreService
 {
     private readonly string _dbPath;
     private readonly IDbContextFactory<AppDbContext> _contextFactory;
+    private readonly ICurrentUserService _currentUserService;
+    private readonly IPermissionService _permissionService;
 
-    public SqliteBackupService(AvSchoolDataPaths paths, IDbContextFactory<AppDbContext> contextFactory)
+    public SqliteBackupService(
+        AvSchoolDataPaths paths, IDbContextFactory<AppDbContext> contextFactory,
+        ICurrentUserService currentUserService, IPermissionService permissionService)
     {
         _dbPath = paths.DatabasePath;
         _contextFactory = contextFactory;
+        _currentUserService = currentUserService;
+        _permissionService = permissionService;
+    }
+
+    /// <summary>No permission check while first-run setup is choosing "import existing data" (no user is
+    /// logged in yet); once a session exists, only Admin may export/restore.</summary>
+    private void EnsurePermissionIfLoggedIn()
+    {
+        if (_currentUserService.CurrentUser is not null)
+            _permissionService.EnsureCurrentUserHasPermission(Permission.ManageBackupRestore);
     }
 
     public async Task<string> ExportBackupAsync(string destinationFilePath)
     {
+        EnsurePermissionIfLoggedIn();
         await CheckpointAsync();
         File.Copy(_dbPath, destinationFilePath, overwrite: true);
         return destinationFilePath;
@@ -48,6 +64,8 @@ public class SqliteBackupService : IBackupRestoreService
 
     public async Task RestoreBackupAsync(string validatedCandidateFilePath)
     {
+        EnsurePermissionIfLoggedIn();
+
         var validation = await ValidateBackupFileAsync(validatedCandidateFilePath);
         if (!validation.IsValid)
             throw new InvalidOperationException(validation.ErrorMessage ?? "Invalid backup file.");

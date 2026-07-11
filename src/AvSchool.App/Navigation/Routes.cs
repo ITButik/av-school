@@ -34,4 +34,5 @@ public static class Routes
     public const string PendingFeesReport = "pendingfeesreport";
     public const string RoomOccupancyReport = "roomoccupancyreport";
     public const string HostelAllotmentsReport = "hostelallotmentsreport";
+    public const string BackupRestore = "backuprestore";
 }

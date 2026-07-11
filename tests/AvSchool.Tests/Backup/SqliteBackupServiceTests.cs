@@ -1,6 +1,9 @@
 using AvSchool.Data;
 using AvSchool.Data.BackupRestore;
 using AvSchool.Data.Seed;
+using AvSchool.Domain.Enums;
+using AvSchool.Domain.Services;
+using AvSchool.Tests.TestSupport;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
@@ -31,7 +34,55 @@ public class SqliteBackupServiceTests
         try
         {
             var factory = new PathBoundContextFactory(livePath);
-            var service = new SqliteBackupService(new AvSchoolDataPaths { DatabasePath = livePath }, factory);
+            var currentUser = new CurrentUserService();
+            var service = new SqliteBackupService(new AvSchoolDataPaths { DatabasePath = livePath }, factory, currentUser, new PermissionService(currentUser));
+
+            await service.ExportBackupAsync(exportPath);
+            var validation = await service.ValidateBackupFileAsync(exportPath);
+
+            Assert.True(validation.IsValid);
+        }
+        finally
+        {
+            CleanUp(livePath);
+            CleanUp(exportPath);
+        }
+    }
+
+    [Fact]
+    public async Task Rejects_export_by_a_logged_in_user_without_backup_permission()
+    {
+        var (liveDb, livePath) = CreateLiveDbWithMetadata();
+        await liveDb.DisposeAsync();
+
+        try
+        {
+            var factory = new PathBoundContextFactory(livePath);
+            var currentUser = new CurrentUserService();
+            currentUser.SetCurrentUser(TestEntities.User(role: UserRole.Warden));
+            var service = new SqliteBackupService(new AvSchoolDataPaths { DatabasePath = livePath }, factory, currentUser, new PermissionService(currentUser));
+
+            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => service.ExportBackupAsync(TempFile()));
+        }
+        finally
+        {
+            CleanUp(livePath);
+        }
+    }
+
+    [Fact]
+    public async Task Allows_export_by_a_logged_in_admin()
+    {
+        var (liveDb, livePath) = CreateLiveDbWithMetadata();
+        await liveDb.DisposeAsync();
+
+        var exportPath = TempFile();
+        try
+        {
+            var factory = new PathBoundContextFactory(livePath);
+            var currentUser = new CurrentUserService();
+            currentUser.SetCurrentUser(TestEntities.User(role: UserRole.Admin));
+            var service = new SqliteBackupService(new AvSchoolDataPaths { DatabasePath = livePath }, factory, currentUser, new PermissionService(currentUser));
 
             await service.ExportBackupAsync(exportPath);
             var validation = await service.ValidateBackupFileAsync(exportPath);
@@ -57,7 +108,8 @@ public class SqliteBackupServiceTests
         try
         {
             var factory = new PathBoundContextFactory(livePath);
-            var service = new SqliteBackupService(new AvSchoolDataPaths { DatabasePath = livePath }, factory);
+            var currentUser = new CurrentUserService();
+            var service = new SqliteBackupService(new AvSchoolDataPaths { DatabasePath = livePath }, factory, currentUser, new PermissionService(currentUser));
 
             var beforeBytes = await File.ReadAllBytesAsync(livePath);
 
@@ -96,7 +148,8 @@ public class SqliteBackupServiceTests
         try
         {
             var factory = new PathBoundContextFactory(livePath);
-            var service = new SqliteBackupService(new AvSchoolDataPaths { DatabasePath = livePath }, factory);
+            var currentUser = new CurrentUserService();
+            var service = new SqliteBackupService(new AvSchoolDataPaths { DatabasePath = livePath }, factory, currentUser, new PermissionService(currentUser));
 
             await service.RestoreBackupAsync(backupPath);
 
