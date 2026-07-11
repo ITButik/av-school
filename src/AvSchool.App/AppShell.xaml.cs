@@ -49,11 +49,11 @@ public partial class AppShell : Shell
         }
 
         var tabBar = new TabBar();
-        tabBar.Items.Add(BuildTab("Home", Routes.Dashboard, () => services.GetRequiredService<DashboardPage>()));
-        tabBar.Items.Add(BuildTab("Students", Routes.Students, () => services.GetRequiredService<StudentListPage>()));
-        tabBar.Items.Add(BuildTab("Fees", Routes.Fees, () => services.GetRequiredService<FeesHomePage>()));
-        tabBar.Items.Add(BuildTab("Hostel", Routes.Hostel, () => services.GetRequiredService<HostelHomePage>()));
-        tabBar.Items.Add(BuildTab("More", Routes.More, () => services.GetRequiredService<MorePage>()));
+        tabBar.Items.Add(BuildTab("Home", Routes.Dashboard, () => services.GetRequiredService<DashboardPage>(), "icon_home.svg"));
+        tabBar.Items.Add(BuildTab("Students", Routes.Students, () => services.GetRequiredService<StudentListPage>(), "icon_students.svg"));
+        tabBar.Items.Add(BuildTab("Fees", Routes.Fees, () => services.GetRequiredService<FeesHomePage>(), "icon_fees.svg"));
+        tabBar.Items.Add(BuildTab("Hostel", Routes.Hostel, () => services.GetRequiredService<HostelHomePage>(), "icon_hostel.svg"));
+        tabBar.Items.Add(BuildTab("More", Routes.More, () => services.GetRequiredService<MorePage>(), "icon_more.svg"));
         Items.Add(tabBar);
 
         Routing.RegisterRoute(Routes.SchoolSettings, typeof(SchoolSettingsPage));
@@ -83,9 +83,9 @@ public partial class AppShell : Shell
         Navigating += OnShellNavigating;
     }
 
-    private static Tab BuildTab(string title, string route, Func<Page> pageFactory)
+    private static Tab BuildTab(string title, string route, Func<Page> pageFactory, string icon)
     {
-        var tab = new Tab { Title = title };
+        var tab = new Tab { Title = title, Icon = ImageSource.FromFile(icon) };
         tab.Items.Add(new ShellContent
         {
             Route = route,
