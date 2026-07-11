@@ -31,6 +31,7 @@
             <conv:RoomOptionLabelConverter x:Key="RoomOptionLabelConverter" />
             <conv:NotNullToBoolConverter x:Key="NotNullToBoolConverter" />
             <conv:StringListConverter x:Key="StringListConverter" />
+            <conv:PrivacyMaskButtonLabelConverter x:Key="PrivacyMaskButtonLabelConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

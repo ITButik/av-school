@@ -277,6 +277,8 @@ public class FeeCollectionService : IFeeCollectionService
 
     public async Task<FeeDashboardSummary> GetDashboardSummaryAsync()
     {
+        _permissionService.EnsureCurrentUserHasPermission(Permission.ViewFees);
+
         await using var db = await _contextFactory.CreateDbContextAsync();
 
         var today = _clock.Today;

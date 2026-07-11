@@ -126,6 +126,8 @@ public class HostelAllotmentService : IHostelAllotmentService
 
     public async Task<HostelDashboardSummary> GetDashboardSummaryAsync()
     {
+        _permissionService.EnsureCurrentUserHasPermission(Permission.ViewHostel);
+
         await using var db = await _contextFactory.CreateDbContextAsync();
 
         var activeRooms = await db.Rooms.Where(r => r.IsActive).ToListAsync();

@@ -187,4 +187,27 @@ public class HostelAllotmentServiceTests
         Assert.Equal(3, summary.VacantBeds); // 4 total beds - 1 occupied
         Assert.Equal(3500m, summary.HostelFeesPending);
     }
+
+    [Fact]
+    public async Task Dashboard_summary_rejects_a_user_without_view_hostel_permission()
+    {
+        using var testDb = new SqliteTestDatabase();
+        await SeedAsync(testDb);
+        var factory = new SingleContextFactory(testDb);
+        var currentUser = new CurrentUserService();
+
+        await using (var db = testDb.CreateContext())
+        {
+            var clerk = TestEntities.User(role: UserRole.Clerk);
+            db.Users.Add(clerk);
+            await db.SaveChangesAsync();
+            currentUser.SetCurrentUser(clerk);
+        }
+
+        var permissions = new PermissionService(currentUser);
+        var auditLog = new AuditLogService(factory, currentUser, new SystemClock());
+        var service = new HostelAllotmentService(factory, permissions, auditLog, currentUser);
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => service.GetDashboardSummaryAsync());
+    }
 }

@@ -297,6 +297,29 @@ public class FeeCollectionServiceTests
     }
 
     [Fact]
+    public async Task Dashboard_summary_rejects_a_user_without_view_fees_permission()
+    {
+        using var testDb = new SqliteTestDatabase();
+        var factory = new SingleContextFactory(testDb);
+        var currentUser = new CurrentUserService();
+
+        await using (var db = testDb.CreateContext())
+        {
+            var clerk = TestEntities.User(role: UserRole.Clerk);
+            db.Users.Add(clerk);
+            await db.SaveChangesAsync();
+            currentUser.SetCurrentUser(clerk);
+        }
+
+        var clock = new FakeClock(new DateOnly(2025, 4, 20));
+        var permissions = new PermissionService(currentUser);
+        var auditLog = new AuditLogService(factory, currentUser, clock);
+        var service = new FeeCollectionService(factory, permissions, auditLog, currentUser, clock);
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => service.GetDashboardSummaryAsync());
+    }
+
+    [Fact]
     public async Task Search_receipts_filters_by_student_name_category_class_and_date_range()
     {
         using var testDb = new SqliteTestDatabase();
